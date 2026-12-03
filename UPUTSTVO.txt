@@ -1,0 +1,111 @@
+CEVI I PROFILI — UPUTSTVO ZA RADIONICU
+Verzija 1.5.0 · radi bez interneta
+
+Aplikacija ima jedan tok rada: GOTOVE MERE → PLAN REZANJA.
+Nema 3D konstrukcije, šablona police ni dodatnih modula.
+U meniju levo, ispod Podešavanja, nalazi se Pomoć sa detaljnim uputstvom.
+
+Aplikaciju razvio Cico Željko. Koristite je na sopstvenu odgovornost. Autor se odriče odgovornosti za štetu, gubitak materijala, povrede ili druge posledice nastale korišćenjem aplikacije.
+
+1. POKRETANJE
+- Kopirajte ceo folder na računar ili USB.
+- Pokrenite CeviIPProfili.exe.
+- Pre prvog pokretanja možete pokrenuti „Instaliraj-sertifikat.bat“ da biste dodali javni sertifikat u Windows i uklonili oznaku preuzimanja. Ako se pojavi bezbednosno upozorenje, potvrdite ga.
+- Ako Windows prikaže SmartScreen upozorenje: More info → Run anyway. Samopotpisani sertifikat ne uklanja SmartScreen reputaciju.
+- Aplikacija pravi folder „podaci“ pored programa. Tu je baza i tu idu rezervne kopije.
+- Ako se program nalazi u folderu u koji ne sme da piše (npr. Program Files), podaci idu u %LOCALAPPDATA%\CeviIProfili. Tačna putanja piše u Podešavanjima.
+
+2. NOVI PRORAČUN — GOTOVE MERE
+1) Kliknite „Novi proračun“.
+2) U „Delovi“ dodajte redove: Oznaka, Naziv, Profil, Dužina, Količina.
+   Primer: S1 / stub / Čelik 40 × 20 × 2 / 1800 / 4.
+   Možete nalepiti više redova iz Excela (tabulator) ili uvesti CSV.
+   Decimalni zarez i tačka su ravnopravni. Preciznost je 0,1 mm.
+3) U „Dostupne cevi“ dodajte stvarne cevi:
+   - „Cev“ = cela cev (npr. 6000 mm, količina 3)
+   - „Ostatak“ = jedan izmereni komad iz radionice
+   - „Materijal samo za ovaj posao“ znači da cev ne ulazi u globalni magacin.
+4) Proverite podešavanja rezanja: širina reza, priprema početka/kraja, prag ostatka.
+   Skraćenje je UKUPAN gubitak na tom kraju, uključujući rez.
+5) Otvorite „Plan rezanja“ i kliknite „Izračunaj plan“.
+
+3. ŠTA PLAN ZNAČI
+- Odgovor 1: da li svi delovi staju. Ako ne staju, tačno piše koje oznake i koliko komada nedostaje i zašto.
+- Odgovor 2: šta kupiti (profil, fabrička dužina, komada, cena ako je poznata).
+- Odgovor 3: svaka fizička cev ima oznaku C-01, dijagram i numerisan redosled rezova.
+- Odgovor 4: koliko ostaje; zeleno je upotrebljiv ostatak, crveno je otpad.
+
+Kote u tabeli su od POČETKA CEVI do POČETKA KOMADA. Gotova mera komada je posebna kolona „Mera“. Nemojte mešati te dve vrednosti.
+
+Iskorišćenje se prikazuje na dva načina:
+- „Iskorišćenje otvorenih cevi“ — samo cevi koje su stvarno otvorene za ovaj posao.
+- „Ukupno sa neotvorenim cevima“ — sve relevantne cevi na stanju i kupljene cevi, uključujući one koje nisu otvorene.
+Ako sva četiri dela staju u jednu cev od 6 m, otvorena cev može biti iskorišćena 76%, a ukupno sa drugom cevi 38%. Druga cev ostaje na stanju i nije otpad.
+
+4. KOSI REZOVI (OPCIONO)
+- U „Delovi“ kliknite na makaze pored dela.
+- Uključite „Početni kraj“ i/ili „Završni kraj“.
+- Ugao stola 0° je pravi rez. Negativan ugao znači da sto okrećete ulevo.
+- Za spoj dve cevi pod 90° sto se obično postavlja na 45°.
+- „Nagib glave“ koristite samo ako testera ima tu mogućnost; ako ne, ostavite 0°.
+- Dužina dela je duža strana gotovog dela. Ako ste merili po sredini cevi, uporedite prikazanu osnu meru pre rezanja.
+- Ako ugao prelazi limit testere, aplikacija upozorava. Limit se podešava u Podešavanjima ili u „Dostupne cevi“.
+
+5. ŠTAMPA I PDF
+- „Štampaj radni list“ otvara A4 pregled celog projekta.
+- „Štampaj cev“ štampa samo jednu fizičku cev.
+- U Windows dijalogu izaberite štampač ili „Microsoft Print to PDF“ / „Save as PDF“.
+- Crno-bela štampa je čitljiva: delovi su svetli, rezovi crni, ostaci šrafirani.
+
+6. EVIDENTIRANJE SEČENJA
+- Proračun i štampa NE troše zalihe.
+- Kada odsečete konkretnu cev, kliknite „Evidentiraj sečenje“ na njenoj kartici.
+- Možete upisati stvarno izmeren ostatak. Ako je iznad praga, automatski se dodaje u lokalne ostatke.
+- Ponovni klik ne duplira knjiženje.
+- Čekiranje delova u tabeli čuva napredak; ne menja zalihe.
+
+7. NABAVKA
+- U planu izaberite „Moje cevi + nabavka“.
+- Plan prvo traži kompletan raspored, zatim najmanje novih cevi, najmanji otpad i duže ostatke.
+- Kriterijum „Najniži trošak kupovine“ radi samo kada su poznate cene svih relevantnih ponuda.
+- Klikom na „Prijem“ evidentirate stvarni prijem; tek tada se stanje povećava.
+- Ponovni isti prijem ne duplira zalihe.
+
+8. PROJEKTI, UVOZ I IZVOZ
+- Naziv projekta menjate klikom na njega u zaglavlju.
+- CSV: „Izvezi“ čuva Oznaka;Naziv;Profil;Duzina_mm;Kolicina (UTF-8, tačka-zarez, decimalni zarez).
+- CSV uvoz prvo prikazuje pregled; pogrešni redovi se izdvajaju i ne upisuju.
+- JSON: „Izvezi projekat“ čuva mere, podešavanja i plan. „Uvezi projekat“ otvara ga na drugom računaru.
+- Uvoz JSON-a NE knjiži zalihe i ne pravi kretanja.
+- Primer gotovih mera: uvezite primer-gotove-mere.json.
+
+9. REZERVNA KOPIJA
+- Podešavanja → „Napravi rezervnu kopiju“ → izaberite gde da se sačuva .db fajl.
+- „Vrati iz rezervne kopije“ prvo proverava integritet i strane ključeve, čuva trenutno stanje kao pre-vracanja-*.db, pa vraća izabranu bazu.
+- Redovno pravite kopiju na USB ili drugi disk.
+
+10. PODEŠAVANJA
+- Profili: naziv, oblik, širina, visina, debljina zida, materijal. Novi profil dobija i ponudu 6000 mm.
+- Podrazumevano rezanje: koristi se za nove projekte. Stari radni listovi zadržavaju svoja podešavanja.
+- „Najveći ugao stola“ i „najveći nagib glave“ su limiti Vaše testere; aplikacija upozorava ako plan traži više.
+- Podaci se čuvaju lokalno. Nema naloga, clouda ni mrežnog rada.
+- U kartici „Jezici i prevodi“ možete izabrati srpski latinični, srpski ćirilični, engleski, nemački, francuski, danski, holandski, mađarski, italijanski, španski ili hrvatski jezik.
+- Prevodi se nalaze u podaci/lang, u folderima sr, sr-cir, en, de, fr, da, nl, hu, it, es i hr. Svaki folder ima app.json i help.json.
+- Za izmenu prevoda otvorite JSON fajl, prevedite vrednosti i kliknite „Osveži prevode“ u Podešavanjima. Ključeve ne menjajte.
+
+11. SERTIFIKAT I SMARTSCREEN
+- Program je potpisan samopotpisanim sertifikatom „Cico Zeljko / Cevi i profili“.
+- Pokrenite „Instaliraj-sertifikat.bat“ da biste javni sertifikat dodali u Root i TrustedPublisher i uklonili oznaku preuzimanja sa programa.
+- Windows može prikazati bezbednosno upozorenje pri instalaciji sertifikata; potvrdite ga ako ste program dobili iz pouzdanog izvora.
+- Samopotpisani sertifikat ne daje SmartScreen reputaciju, pa upozorenje može ostati dok se program ne pokrene više puta.
+- Sertifikat važi do 2036. Privatni ključ nije u isporuci.
+
+12. OGRANIČENJA
+- Nema 3D konstrukcije, šablona police, DXF/STEP izvoza ni CNC veze.
+- Nema proračuna nosivosti; konstrukciju proverava odgovorno lice.
+
+13. AKO NEŠTO NE RADI
+- Proverite da li je WebView2 instaliran (Windows 10/11 ga obično ima).
+- Ako baza ne može da se otvori, proverite folder „podaci“ i vratite rezervnu kopiju.
+- Ako je folder pored exe-a zaštićen, aplikacija prelazi na %LOCALAPPDATA%\CeviIProfili; putanja piše u Podešavanjima.
+- Ne pokrećite dve kopije aplikacije preko iste baze ako istovremeno menjate isti projekat.
